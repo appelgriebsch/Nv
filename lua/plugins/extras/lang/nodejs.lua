@@ -1,25 +1,28 @@
 return {
-  -- extend auto completion
+  -- package.json version info
   {
-    "hrsh7th/nvim-cmp",
-    dependencies = {
-      {
-        "vuki656/package-info.nvim",
-        event = { "BufRead package.json" },
-        opts = {}
-      },
-      {
-        "David-Kunz/cmp-npm",
-        event = { "BufRead package.json" },
-        opts = {}
-      }
-    },
+    "vuki656/package-info.nvim",
+    event = { "BufRead package.json" },
+    opts = {}
+  },
+
+  -- npm package name/version completion in package.json
+  {
+    "saghen/blink.cmp",
+    dependencies = { "alexandre-abrioux/blink-cmp-npm.nvim" },
     opts = function(_, opts)
-      local cmp = require("cmp")
-      opts.sources = cmp.config.sources(vim.list_extend(opts.sources, {
-        { name = "npm", keyword_length = 3 },
-      }))
-    end
+      opts.sources = opts.sources or {}
+      opts.sources.default = opts.sources.default or {}
+      table.insert(opts.sources.default, "npm")
+      opts.sources.providers = opts.sources.providers or {}
+      opts.sources.providers.npm = {
+        name = "npm",
+        module = "blink-cmp-npm",
+        async = true,
+        score_offset = 100,
+        enabled = function() return vim.fn.expand("%:t") == "package.json" end,
+      }
+    end,
   },
 
   -- add nodejs specific modules to treesitter
@@ -43,6 +46,6 @@ return {
 
   -- import additional language modules from upstream
   { import = "lazyvim.plugins.extras.lang.json" },
-  { import = "lazyvim.plugins.extras.lang.typescript" }
+  { import = "lazyvim.plugins.extras.lang.typescript.oxc" }
 
 }

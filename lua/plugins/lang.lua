@@ -12,7 +12,7 @@ return {
   {
     "mason-org/mason.nvim",
     opts = function(_, opts)
-      vim.list_extend(opts.ensure_installed, { "lua-language-server", "marksman" })
+      vim.list_extend(opts.ensure_installed, { "lua-language-server" })
       opts.ui = {
         icons = {
           package_installed = "✓",
@@ -33,23 +33,23 @@ return {
     keys = {
       {
         "<leader>de",
-        function() require("dap.ui.widgets").centered_float(require("dap.ui.widgets").expression, { border = "none" }) end,
+        function() require("dap.ui.widgets").centered_float(require("dap.ui.widgets").expression, { border = "single" }) end,
         desc = "Eval",
         mode = { "n", "v" }
       },
       {
         "<leader>dwf",
-        function() require("dap.ui.widgets").centered_float(require("dap.ui.widgets").frames, { border = "none" }) end,
+        function() require("dap.ui.widgets").centered_float(require("dap.ui.widgets").frames, { border = "single" }) end,
         desc = "Frames"
       },
       {
         "<leader>dws",
-        function() require("dap.ui.widgets").centered_float(require("dap.ui.widgets").scopes, { border = "none" }) end,
+        function() require("dap.ui.widgets").centered_float(require("dap.ui.widgets").scopes, { border = "single" }) end,
         desc = "Scopes"
       },
       {
         "<leader>dwt",
-        function() require("dap.ui.widgets").centered_float(require("dap.ui.widgets").threads, { border = "none" }) end,
+        function() require("dap.ui.widgets").centered_float(require("dap.ui.widgets").threads, { border = "single" }) end,
         desc = "Threads"
       },
     },

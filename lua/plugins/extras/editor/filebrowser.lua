@@ -1,8 +1,4 @@
 return {
-  -- disable file explorer as it has some issues with
-  -- opening files in tabs
-  { "nvim-neo-tree/neo-tree.nvim", enabled = false },
-
   -- telescope file browser
   {
     "telescope.nvim",

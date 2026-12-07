@@ -192,5 +192,20 @@ return {
       additional_curl_options = {},
     },
 
-  }
+  },
+
+  -- single-line borders for popups
+  {
+    "saghen/blink.cmp",
+    opts = {
+      completion = {
+        menu = { border = "single" },
+        documentation = { window = { border = "single" } },
+      },
+      signature = { window = { border = "single" } },
+    },
+  },
+  { "folke/noice.nvim", opts = { presets = { lsp_doc_border = true } } },
+  { "folke/which-key.nvim", opts = { win = { border = "single" } } },
+  { "folke/snacks.nvim", opts = { win = { border = "single" } } },
 }
